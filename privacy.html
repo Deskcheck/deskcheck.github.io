@@ -121,31 +121,37 @@
         the answer to this one request;</li>
       <li>a hash of a machine identifier, so we can count the machines a licence runs on; the machine
         cannot be read from it; and whether you marked the machine as an automation machine;</li>
-      <li>run counters, numbers only: how many runs started, cases ran, passed and failed, and which
-        kind of adapter was used. No setting turns the counters off.</li>
+      <li>run counters, numbers only: how many runs started, cases ran, passed, failed and hit a fault,
+        and which kind of adapter was used. No setting turns the counters off.</li>
     </ul>
     <p>The check never sends test files, application names, file names, screenshots or database
       content. The service also records the network address the check came from and its time.</p>
     <p>Why: to decide whether the licence is valid, to count the month's test runs against its limit,
       and to see where a licence runs in a case of misuse. [LEGAL REVIEW: lawful basis.]</p>
     <p>How long: a start's record is kept for at most two months; the month's run totals are kept
-      without an end date and hold no name, address or machine. [LEGAL REVIEW: how long machine
+      without an end date; they belong to the licence but hold no address or machine. [LEGAL REVIEW: how long machine
       records, network addresses and daily counters are kept.]</p>
 
     <h2 id="account">Your Deskcheck account</h2>
     <p>You can get a free Community License by signing up at account.deskcheck.pro. The sign-up asks
       for your name, email address, country of residence and country of citizenship, and for two ticks:
-      that you accept the licence and its usage limits, and that you have read this notice. Russia and
-      Belarus are refused as either country, and then nothing is stored. We keep:</p>
+      that you accept the licence and its usage limits, and that you have read this notice. We then
+      email you a link; the licence is issued when you press the button on the page it opens. Russia and
+      Belarus are refused as either country, and then nothing is stored. If we issued you a licence
+      another way, you get an account too when you first sign in there. We keep:</p>
     <ul>
+      <li>your licence: your name, email address, its start and end dates, and a hash of its key (the
+        key itself we only email to you, and we email you again before it ends);</li>
       <li>your account: the email address you sign in with, your name, and when it was made;</li>
-      <li>your declaration: the countries you declared, the versions of the licence, the usage limits
-        and this notice that the page showed you, the usage-limits text itself, the time, and the
-        network address the sign-up came from;</li>
-      <li>the one-time sign-up and sign-in links we email you, as a hash only (a sign-up link also keeps
-        what you entered in the form until the link is removed);</li>
-      <li>your sign-in session, as a hash only, in a cookie <code>dc_session</code>; a second cookie,
-        <code>dc_af</code>, protects the forms. Neither is used for tracking, and there are no others.</li>
+      <li>your declaration (only if you signed up): the countries you declared, the versions of the
+        licence, the usage limits and this notice that the page showed you, the usage-limits text
+        itself, when you confirmed, and the network address the sign-up form was sent from;</li>
+      <li>the one-time sign-up and sign-in links we email you: the email address, what the link is for,
+        when it was made and used, and a hash of the link, never the link itself; a sign-up link also
+        keeps what you entered in the form until the link is removed;</li>
+      <li>your sign-in session: a hash of the token in your <code>dc_session</code> cookie, and when you
+        signed in and were last seen. A second cookie, <code>dc_af</code>, protects the forms. Neither is
+        used for tracking, and there are no others.</li>
     </ul>
     <p>We do not keep your browser details, and we do not work out where you are from your network
       address.</p>
@@ -154,18 +160,17 @@
       sanctions forbid us to deal with; to let you sign in and see your licences; and to look into
       misuse. [LEGAL REVIEW: lawful basis of the account and the declaration.]</p>
     <p>How long: a link is valid for 30 minutes and removed 2 days after it was made; a session ends
-      30 days after you sign in. Your account and declaration are kept as the record of what you
+      30 days after you sign in, or when you sign out. Your account and declaration are kept as the record of what you
       accepted [LEGAL REVIEW: how long after the licence ends]. If we cannot issue the licence, the
       declaration and a just-made account are removed.</p>
-    <p>The full list for the licence check and the account, field by field, is in
-      <a href="https://github.com/Deskcheck/claude-plugin/blob/main/docs/license-check-data.md">What the
-      license check sends and records</a>. Where the licence service runs and who processes this data
-      for us: [LEGAL REVIEW: hosting and processors].</p>
+    <p>Where the licence service runs and who processes this data for us: [LEGAL REVIEW: hosting and
+      processors]. Write to <a href="mailto:hello@deskcheck.pro">hello@deskcheck.pro</a> for the full
+      list of what the licence check and your account keep, field by field.</p>
 
     <h2>Where Deskcheck is available</h2>
     <p>Deskcheck is not available in Russia or Belarus, or to their citizens.</p>
 
-    <footer>Last updated [date of publication] · <a href="/">Back to deskcheck.pro</a></footer>
+    <footer>Version [date of publication] (the version the sign-up shows and records) · Last updated [date of publication] · <a href="/">Back to deskcheck.pro</a></footer>
   </main>
 </body>
 </html>
