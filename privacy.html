@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deskcheck — Privacy</title>
-  <meta name="description" content="How Deskcheck handles the data you send through the beta sign-up form.">
+  <meta name="description" content="How Deskcheck handles the data you send through the beta sign-up form, what its licence check sends, and what your Deskcheck account keeps.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6fdf'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -40,7 +40,9 @@
     </a>
     <h1>Privacy</h1>
     <p>This page explains what happens to the data you send through the “Join the beta” form on
-      deskcheck.pro, and what the site and the form touch while you look at them.</p>
+      deskcheck.pro, what the site and the form touch while you look at them, what Deskcheck sends when
+      it checks its licence (<a href="#licence-check">below</a>), and what your Deskcheck account keeps
+      when you sign up for a Community License (<a href="#account">below</a>).</p>
 
     <h2>Who we are</h2>
     <p>Deskcheck is made by <b>Ihor Bielykh</b>, sole proprietor, Kryvyi Rih, Ukraine. He decides how
@@ -109,9 +111,61 @@
       protected by the Law of Ukraine “On Personal Data Protection”, and, if you are in the EU or the
       EEA, by the GDPR; you may also complain to your data protection authority.</p>
 
+    <h2 id="licence-check">When Deskcheck checks its licence</h2>
+    <p>Before a command that does work (<code>run</code>, <code>record</code>, <code>catalogue</code>,
+      <code>check</code>, <code>locate</code>, <code>conformance</code>), and when you run
+      <code>deskcheck license</code>, Deskcheck checks your licence key with our licence service at
+      license.deskcheck.pro. The check sends:</p>
+    <ul>
+      <li>your licence key, the Deskcheck version, the command you started, and random numbers that tie
+        the answer to this one request;</li>
+      <li>a hash of a machine identifier, so we can count the machines a licence runs on; the machine
+        cannot be read from it; and whether you marked the machine as an automation machine;</li>
+      <li>run counters, numbers only: how many runs started, cases ran, passed and failed, and which
+        kind of adapter was used. No setting turns the counters off.</li>
+    </ul>
+    <p>The check never sends test files, application names, file names, screenshots or database
+      content. The service also records the network address the check came from and its time.</p>
+    <p>Why: to decide whether the licence is valid, to count the month's test runs against its limit,
+      and to see where a licence runs in a case of misuse. [LEGAL REVIEW: lawful basis.]</p>
+    <p>How long: a start's record is kept for at most two months; the month's run totals are kept
+      without an end date and hold no name, address or machine. [LEGAL REVIEW: how long machine
+      records, network addresses and daily counters are kept.]</p>
+
+    <h2 id="account">Your Deskcheck account</h2>
+    <p>You can get a free Community License by signing up at account.deskcheck.pro. The sign-up asks
+      for your name, email address, country of residence and country of citizenship, and for two ticks:
+      that you accept the licence and its usage limits, and that you have read this notice. Russia and
+      Belarus are refused as either country, and then nothing is stored. We keep:</p>
+    <ul>
+      <li>your account: the email address you sign in with, your name, and when it was made;</li>
+      <li>your declaration: the countries you declared, the versions of the licence, the usage limits
+        and this notice that the page showed you, the usage-limits text itself, the time, and the
+        network address the sign-up came from;</li>
+      <li>the one-time sign-up and sign-in links we email you, as a hash only (a sign-up link also keeps
+        what you entered in the form until the link is removed);</li>
+      <li>your sign-in session, as a hash only, in a cookie <code>dc_session</code>; a second cookie,
+        <code>dc_af</code>, protects the forms. Neither is used for tracking, and there are no others.</li>
+    </ul>
+    <p>We do not keep your browser details, and we do not work out where you are from your network
+      address.</p>
+    <p>Why: to issue your licence and email you its key; to keep a record that you accepted the licence
+      and declared where you live and your citizenship, because the licence may not be given to anyone
+      sanctions forbid us to deal with; to let you sign in and see your licences; and to look into
+      misuse. [LEGAL REVIEW: lawful basis of the account and the declaration.]</p>
+    <p>How long: a link is valid for 30 minutes and removed 2 days after it was made; a session ends
+      30 days after you sign in. Your account and declaration are kept as the record of what you
+      accepted [LEGAL REVIEW: how long after the licence ends]. If we cannot issue the licence, the
+      declaration and a just-made account are removed.</p>
+    <p>The full list for the licence check and the account, field by field, is in
+      <a href="https://github.com/Deskcheck/claude-plugin/blob/main/docs/license-check-data.md">What the
+      license check sends and records</a>. Where the licence service runs and who processes this data
+      for us: [LEGAL REVIEW: hosting and processors].</p>
+
+    <h2>Where Deskcheck is available</h2>
     <p>Deskcheck is not available in Russia or Belarus, or to their citizens.</p>
 
-    <footer>Last updated 20 November 2026 · <a href="/">Back to deskcheck.pro</a></footer>
+    <footer>Last updated [date of publication] · <a href="/">Back to deskcheck.pro</a></footer>
   </main>
 </body>
 </html>
