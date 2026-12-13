@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deskcheck — Privacy</title>
-  <meta name="description" content="How Deskcheck handles the data you send through the beta sign-up form.">
+  <meta name="description" content="How Deskcheck handles the data you sent through the beta sign-up form, what its licence check sends, and what your Deskcheck account keeps.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6fdf'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -39,13 +39,22 @@
       Deskcheck
     </a>
     <h1>Privacy</h1>
-    <p>This page explains what happens to the data you send through the “Join the beta” form on
-      deskcheck.pro, and what the site and the form touch while you look at them.</p>
+    <p>This page explains what happens to the data you sent through the “Join the beta” form that
+      deskcheck.pro had until [date of publication], what the site touches while you look at it, what Deskcheck sends when
+      it checks its licence (<a href="#licence-check">below</a>), and what your Deskcheck account keeps
+      when you sign up for a Community License or sign in with a licence we issued you (<a href="#account">below</a>).</p>
 
     <h2>Who we are</h2>
     <p>Deskcheck is made by <b>Ihor Bielykh</b>, sole proprietor, Kryvyi Rih, Ukraine. He decides how
       your data is used (the data controller). Write to
       <a href="mailto:hello@deskcheck.pro">hello@deskcheck.pro</a> about anything on this page.</p>
+
+    <p>The sections from here to “Your rights” are about the “Join the beta” form only. Since
+      [date of publication] deskcheck.pro no longer has the form and loads no script from another site; its
+      “Sign up for a Community licence” button leads to the sign-up at account.deskcheck.pro and passes on
+      the link's source and campaign tags, if the page was opened with them. The sign-ups the form
+      collected are kept as described here. The licence check and your Deskcheck account have their own
+      sections below.</p>
 
     <h2>What we collect</h2>
     <ul>
@@ -62,11 +71,11 @@
       <li>Your consent and whether you want news.</li>
       <li>If you came through a tagged link (for example from one of our articles), the link's source and
         campaign tags (<code>utm_source</code>, <code>utm_campaign</code>), saved with your sign-up.</li>
-      <li>When you open deskcheck.pro, the page loads Tally's form script, so Tally receives what any
-        website gets from your browser (your IP address and browser details) and the address of the page,
-        even if you never use the form. Google reCAPTCHA receives the same when you reach the form's last
-        page. While you fill the form in, Tally keeps your unfinished answers in your own browser so you
-        can continue later; they leave your browser only when you press “Join the beta”.</li>
+      <li>While the form was on deskcheck.pro, opening the page loaded Tally's form script, so Tally
+        received what any website gets from your browser (your IP address and browser details) and the
+        address of the page, even if you never used the form. Google reCAPTCHA received the same when you
+        reached the form's last page. Tally kept your unfinished answers in your own browser; they left
+        your browser only when you pressed “Join the beta”.</li>
     </ul>
 
     <h2>Why</h2>
@@ -90,14 +99,14 @@
       <li>The form uses Google reCAPTCHA to stop spam; Google receives technical data about your browser
         for that check (<a href="https://policies.google.com/privacy">Google's privacy policy</a>).</li>
       <li>A copy of each sign-up reaches our mailbox, a Gmail account that Google provides under its own
-        terms. Mail you send to hello@deskcheck.pro is forwarded there by our domain provider, Spaceship
-        (United States).</li>
+        terms. Mail you send to hello@deskcheck.pro, and the copies of licence emails, reach our
+        Google Workspace mailbox, which Google provides under its own terms.</li>
       <li>If you asked for news, your name and email address also go to our news list, a private
         Google Sheets spreadsheet in the same Google account.</li>
     </ul>
     <p>We work from Ukraine, so your data is used outside the EU. Ukraine has no EU adequacy decision, so
-      the protection there may differ from the EU's. Google and Spaceship handle it in the
-      United States; Google does so under the EU-US Data Privacy Framework.</p>
+      the protection there may differ from the EU's. Google handles it in the
+      United States, under the EU-US Data Privacy Framework.</p>
 
     <h2>How long</h2>
     <p>Your sign-up and its notification email: until the beta ends or you ask us to delete it, and no
@@ -111,9 +120,75 @@
       protected by the Law of Ukraine “On Personal Data Protection”, and, if you are in the EU or the
       EEA, by the GDPR; you may also complain to your data protection authority.</p>
 
+    <h2 id="licence-check">When Deskcheck checks its licence</h2>
+    <p>Before a command that does work (<code>run</code>, <code>record</code>, <code>catalogue</code>,
+      <code>check</code>, <code>locate</code>, <code>conformance</code>), and when you run
+      <code>deskcheck license</code>, Deskcheck checks your licence key with our licence service at
+      license.deskcheck.pro. The check sends:</p>
+    <ul>
+      <li>your licence key, the Deskcheck version, the command you started, and random numbers that tie
+        the answer to this one request;</li>
+      <li>a hash of a machine identifier, so we can count the machines a licence runs on; the machine
+        cannot be read from it; and whether you marked the machine as an automation machine;</li>
+      <li>run counters, numbers only: how many runs started, cases ran, passed, failed and hit a fault,
+        and which kind of adapter was used. No setting turns the counters off.</li>
+    </ul>
+    <p>The check never sends test files, application names, file names, screenshots or database
+      content. The service also records the network address the check came from and its time. While
+      the service is down, our web server's error log may record your network address and browser
+      details.</p>
+    <p>Why: to decide whether the licence is valid, to count the month's test runs against its limit,
+      and to see where a licence runs in a case of misuse. [LEGAL REVIEW: lawful basis.]</p>
+    <p>How long: a start's record is kept for at most two months; the month's run totals are kept
+      without an end date; they belong to the licence but hold no address or machine. [LEGAL REVIEW: how long machine
+      records, network addresses and daily counters are kept.]</p>
+
+    <h2 id="account">Your Deskcheck account</h2>
+    <p>You can get a free Community License by signing up at account.deskcheck.pro. The sign-up asks
+      for your name, email address, country of residence and country of citizenship, and for two ticks:
+      that you accept the licence and its usage limits, and that you have read this notice. We then
+      email you a link; the licence is issued when you press the button on the page it opens. Russia and
+      Belarus are refused as either country, and then nothing is stored. If we issued you a licence
+      another way, you get an account too when you first sign in there. We keep:</p>
+    <ul>
+      <li>your licence: your name, email address, your organisation if we issued it with one, its
+        start and end dates, and a hash of its key (the key itself is in the email we send you, and,
+        while we keep such copies, a copy of that email goes to our own mailbox; we email you again
+        before the licence ends);</li>
+      <li>your account: the email address you sign in with, your name, and when it was made;</li>
+      <li>your declaration (only if you signed up): the countries you declared, the licence's title and the address the page
+        linked it at, the versions of the
+        licence, the usage limits and this notice that the page showed you, the usage-limits text
+        itself, when you confirmed, the network address the sign-up form was sent from, and, if you came
+        through a tagged link (for example from one of our articles), its source and campaign tags
+        (<code>utm_source</code>, <code>utm_campaign</code>);</li>
+      <li>the one-time sign-up and sign-in links we email you: the email address, what the link is for,
+        when it was made and used, and a hash of the link, never the link itself; a sign-up link also
+        keeps what you entered in the form and the network address it was sent from until the link is
+        removed, also when you never confirm;</li>
+      <li>your sign-in session: a hash of the token in your <code>dc_session</code> cookie, and when you
+        signed in and were last seen. A second cookie, <code>dc_af</code>, protects the forms. Neither is
+        used for tracking, and there are no others.</li>
+    </ul>
+    <p>The account keeps no browser details, and we do not work out where you are from your network
+      address. While the service is down, our web server's error log may record your network address
+      and browser details.</p>
+    <p>Why: to issue your licence and email you its key; to keep a record that you accepted the licence
+      and declared where you live and your citizenship, because the licence may not be given to anyone
+      sanctions forbid us to deal with; to let you sign in and see your licences; and to look into
+      misuse. [LEGAL REVIEW: lawful basis of the account and the declaration.]</p>
+    <p>How long: a link is valid for 30 minutes and removed 2 days after it was made; a session ends
+      30 days after you sign in, or when you sign out. Your account, and your declaration if you signed up, are kept as the record of what
+      you accepted [LEGAL REVIEW: how long after the licence ends]. If we cannot issue the licence, the
+      declaration and a just-made account are removed.</p>
+    <p>Where the licence service runs and who processes this data for us: [LEGAL REVIEW: hosting and
+      processors]. Write to <a href="mailto:hello@deskcheck.pro">hello@deskcheck.pro</a> for the full
+      list of what the licence check and your account keep, field by field.</p>
+
+    <h2>Where Deskcheck is available</h2>
     <p>Deskcheck is not available in Russia or Belarus, or to their citizens.</p>
 
-    <footer>Last updated 12 December 2026 · <a href="/">Back to deskcheck.pro</a></footer>
+    <footer>Version [date of publication] (the version the sign-up shows and records) · Last updated [date of publication] · <a href="/">Back to deskcheck.pro</a></footer>
   </main>
 </body>
 </html>
