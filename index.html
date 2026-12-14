@@ -9,7 +9,11 @@
   <meta property="og:url" content="https://deskcheck.pro/">
   <meta property="og:title" content="Deskcheck - Playwright-style GUI testing for Windows desktop apps">
   <meta property="og:description" content="Your AI coding agent checks its change in the real Windows app: real mouse and keyboard, a PASSED or FAILED verdict, any language. Free Community licence.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://deskcheck.pro/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deskcheck: your AI agent changes the code, the runner checks it in the real Windows app, PASSED or FAILED">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6fdf'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -40,6 +44,12 @@
     .button { display: inline-block; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none;
       border-radius: 8px; padding: 10px 18px; }
     .small { font-size: .9rem; }
+    main { min-width: 0; }
+    code { overflow-wrap: anywhere; }
+    .loop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 20px 0; font-size: .92rem; }
+    .loop span { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+    .loop i { color: var(--muted); font-style: normal; }
+    .loop .ok { border-color: var(--accent); color: var(--accent); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -50,15 +60,18 @@
     </div>
     <h1>Playwright-style GUI testing for Windows desktop apps, in any language.</h1>
     <p><span class="badge">0.1.3 is out</span> &nbsp;<a href="#beta">Get started for free</a></p>
-    <p>Deskcheck lets your AI coding agent prove that a change to a Windows desktop application works.
-      A deterministic runner, with no AI in a run, starts your app, clicks and types with the real mouse and keyboard,
+    <p>Deskcheck lets your AI coding agent verify changes to a Windows desktop application against repeatable GUI
+      tests. A deterministic runner, with no AI in a run, starts your app, clicks and types with the real mouse and keyboard,
       reads back what the windows show and ends with <code>Result: PASSED</code> or <code>Result: FAILED</code> and an
       exit code any agent or CI reads. The test stays: plain text that runs again without AI.</p>
+    <div class="loop" role="img" aria-label="AI agent changes the code, the runner drives the real application, the verdict comes back to the agent">
+      <span>AI agent changes the code</span><i>→</i><span>runner: real mouse and keyboard</span><i>→</i><span>your Windows app</span><i>→</i><span class="ok">PASSED / FAILED</span><i>→ back to the agent</i>
+    </div>
     <ul>
       <li><b>Runner</b> — <code>deskcheck.exe</code>, with its own .NET runtime</li>
-      <li><b>Adapters</b> — small read-only modules in a test build of your app, plus UI Automation for any app</li>
+      <li><b>Adapters</b> — small in-app modules in a test build of your app, for the controls UI Automation cannot name; UI Automation for any app</li>
       <li><b>Claude Code plugin</b> — the skills that set up your project, write cases and read the verdict</li>
-      <li><b>VM fleet (optional)</b> — runs in disposable Hyper-V virtual machines, one per git worktree</li>
+      <li><b>VM fleet (optional)</b> — runs in disposable Hyper-V virtual machines; each git worktree can run in its own VM</li>
     </ul>
     <h2>What is supported</h2>
     <ul>
@@ -69,9 +82,11 @@
       <li><b>Electron</b> — Node-API 8 and later</li>
       <li><b>Any other Windows app</b> (.NET Framework, Qt 5, QML and others) — through Windows UI Automation, as far as it can see the app</li>
     </ul>
-    <p>You need Windows x64, <a href="https://claude.com/claude-code">Claude Code</a>, Windows PowerShell 5.1 (part of
-      Windows), git, your application's source code and the means to build it, and internet access: every test run
-      checks the licence online (<a href="/privacy.html#licence-check">what it sends</a>). Tests run on your own desktop at
+    <p>With the Claude Code plugin, which adds the adapter to your app and writes the tests, you need Windows x64,
+      <a href="https://claude.com/claude-code">Claude Code</a>, Windows PowerShell 5.1 (part of Windows), git, and your
+      application's source code and the means to build it. Without them, the runner alone tests any app UI Automation
+      can see (<a href="https://github.com/Deskcheck/claude-plugin/blob/main/docs/install.md#quick-start-without-the-plugin">quick
+      start without the plugin</a>). Either way you need internet access: every test run checks the licence online (<a href="/privacy.html#licence-check">what it sends</a>). Tests run on your own desktop at
       100, 125 or 150 % scaling; while a test runs, the mouse and keyboard belong to it. With Hyper-V (Windows Pro,
       Enterprise or Server) the optional VM fleet moves runs into isolated virtual machines.</p>
     <section id="beta">
@@ -93,15 +108,25 @@
         })();
       </script>
       <p>2. In Claude Code: <code>/plugin marketplace add Deskcheck/claude-plugin</code>, then
-        <code>/plugin install deskcheck@deskcheck</code>.</p>
-      <p>3. In your project: <code>/deskcheck:setup</code>. It installs the release, adds the adapter to a test build of
-        your app, writes a first case and runs it.</p>
-      <p class="small">The Community licence is free, also for commercial work: one named person, 500 test runs a month,
-        for up to twelve months; when it ends, sign up again. It is under the
+        <code>/plugin install deskcheck@deskcheck</code>, then <code>/reload-plugins</code> (or restart Claude Code).</p>
+      <p>3. In your project: <code>/deskcheck:setup</code>. It installs the release, asks you to enter your licence key
+        once on this machine, adds the adapter to a test build of your app, writes a first case and runs it.</p>
+      <p class="small">The full <a href="https://github.com/Deskcheck/claude-plugin/blob/main/docs/install.md">installation
+        guide</a>, also for the runner alone, without Claude Code.</p>
+      <p class="small">The Community licence is free, also for commercial work: one named person, 500 test runs a month
+        (a warning from run 401, new runs refused from run 551; each start of <code>deskcheck run</code> counts once,
+        however many cases it runs), for up to twelve months, renewable at our discretion, or sign up again once it has
+        ended. It is under the
         <a href="https://github.com/Deskcheck/claude-plugin/blob/main/LICENSE">licence terms</a> of the current preview.
         Deskcheck is not available in Russia or Belarus, or to their citizens. An open-source project licence, a beta
         partnership or a licence for your company: write to <a href="mailto:hello@deskcheck.pro">hello@deskcheck.pro</a>.</p>
     </section>
+    <h2>Tested against</h2>
+    <p>We test the adapters on open-source applications: HeidiSQL and Inno Setup (Delphi VCL), ShareX (WinForms),
+      ScreenToGif (WPF), Notepad++ (C++ Win32), Tiled (Qt 6), Thonny and novelWriter (Python), jadx-gui and JabRef
+      (Java), Joplin and Code - OSS (Electron), qBittorrent (UI Automation). These are our own test runs; the projects
+      do not endorse Deskcheck.
+      <a href="https://github.com/Deskcheck/claude-plugin/blob/main/docs/install.md#adapters">Versions and details</a>.</p>
     <h2>Help and contact</h2>
     <p>Release notes and the plugin: <a href="https://github.com/Deskcheck/claude-plugin">GitHub</a>. Bugs, questions and
       feedback: the public <a href="https://github.com/Deskcheck/claude-plugin/issues">issue tracker</a>, or
