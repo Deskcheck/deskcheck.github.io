@@ -3,8 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deskcheck — AI-driven GUI testing for Windows desktop apps</title>
-  <meta name="description" content="Deskcheck: AI-driven GUI testing for Windows desktop apps (Delphi/VCL, WinForms, WPF). Closed beta.">
+  <title>Deskcheck — Playwright-style GUI testing for Windows desktop apps</title>
+  <meta name="description" content="Deskcheck 0.1.3: Playwright-style GUI testing for Windows desktop apps, whatever language they are written in - Delphi, WinForms, WPF, C++ Win32 and Qt, Python, Java, Electron. Free Community licence.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deskcheck.pro/">
+  <meta property="og:title" content="Deskcheck - Playwright-style GUI testing for Windows desktop apps">
+  <meta property="og:description" content="Your AI coding agent checks its change in the real Windows app: real mouse and keyboard, a PASSED or FAILED verdict, any language. Free Community licence.">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6fdf'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -43,24 +48,37 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2f6fdf"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Deskcheck
     </div>
-    <h1>AI-driven GUI testing for Windows desktop apps.</h1>
-    <p><span class="badge">Closed beta</span> &nbsp;<a href="#beta">Join the beta</a></p>
-    <p>Deskcheck is a developer tool that lets AI agents drive, test and verify
-      Windows desktop applications — Delphi/VCL, WinForms, WPF and more. It is being extracted from an
-      existing product and prepared for its first public release.</p>
+    <h1>Playwright-style GUI testing for Windows desktop apps, in any language.</h1>
+    <p><span class="badge">0.1.3 is out</span> &nbsp;<a href="#beta">Get started for free</a></p>
+    <p>Deskcheck lets your AI coding agent prove that a change to a Windows desktop application works.
+      A deterministic runner, with no AI in a run, starts your app, clicks and types with the real mouse and keyboard,
+      reads back what the windows show and ends with <code>Result: PASSED</code> or <code>Result: FAILED</code> and an
+      exit code any agent or CI reads. The test stays: plain text that runs again without AI.</p>
     <ul>
-      <li><b>Runner</b> — a <code>dotnet tool</code> (<code>deskcheck</code>)</li>
-      <li><b>Adapters</b> — UI Automation, Delphi</li>
-      <li><b>Fleet</b> — Hyper-V test-VM tooling (<code>Deskcheck.Fleet</code>)</li>
-      <li><b>Agent skill</b> — so coding agents can test desktop apps end to end</li>
+      <li><b>Runner</b> — <code>deskcheck.exe</code>, with its own .NET runtime</li>
+      <li><b>Adapters</b> — small read-only modules in a test build of your app, plus UI Automation for any app</li>
+      <li><b>Claude Code plugin</b> — the skills that set up your project, write cases and read the verdict</li>
+      <li><b>VM fleet (optional)</b> — runs in disposable Hyper-V virtual machines, one per git worktree</li>
     </ul>
-    <p>Follow along on <a href="https://github.com/Deskcheck/claude-plugin">GitHub</a>
-      or write to <a href="mailto:hello@deskcheck.pro">hello@deskcheck.pro</a>.</p>
+    <h2>What is supported</h2>
+    <ul>
+      <li><b>Delphi</b> — VCL (tested with Delphi 2010, 10.3, 12 and 13) and FireMonkey (RAD Studio 13)</li>
+      <li><b>.NET</b> — WinForms and WPF, .NET 8 and later</li>
+      <li><b>C++</b> — Win32 (MSVC, C++17) and Qt 6 Widgets</li>
+      <li><b>Python</b> 3.11 and later — Tkinter and Qt 6; <b>Java</b> 25 and later — Swing and JavaFX</li>
+      <li><b>Electron</b> — Node-API 8 and later</li>
+      <li><b>Any other Windows app</b> (.NET Framework, Qt 5, QML and others) — through Windows UI Automation, as far as it can see the app</li>
+    </ul>
+    <p>You need Windows x64, <a href="https://claude.com/claude-code">Claude Code</a>, Windows PowerShell 5.1 (part of
+      Windows), git, your application's source code and the means to build it, and internet access: every test run
+      checks the licence online (<a href="/privacy.html#licence-check">what it sends</a>). Tests run on your own desktop at
+      100, 125 or 150 % scaling; while a test runs, the mouse and keyboard belong to it. With Hyper-V (Windows Pro,
+      Enterprise or Server) the optional VM fleet moves runs into isolated virtual machines.</p>
     <section id="beta">
-      <h2>Join the beta</h2>
-      <p>Get a free Community licence: sign up with your name and email, confirm the link we email you, and the
+      <h2>Get started for free</h2>
+      <p>1. Get a free Community licence: sign up with your name and email, confirm the link we email you, and the
         licence key comes by email.</p>
-      <p><a class="button" id="signup" href="https://account.deskcheck.pro/signup">Sign up for a Community licence</a></p>
+      <p><a class="button" id="signup" href="https://account.deskcheck.pro/signup">Get started for free</a></p>
       <script>
         // The page's utm_source and utm_campaign go on to the sign-up page, whose form keeps them with the
         // sign-up: the site has no analytics, so this is how a sign-up records the link it came from.
@@ -74,9 +92,22 @@
           if (add.length) { var a = document.getElementById('signup'); a.href += '?' + add.join('&'); }
         })();
       </script>
-      <p class="small">Questions? Write to <a href="mailto:hello@deskcheck.pro">hello@deskcheck.pro</a>.</p>
+      <p>2. In Claude Code: <code>/plugin marketplace add Deskcheck/claude-plugin</code>, then
+        <code>/plugin install deskcheck@deskcheck</code>.</p>
+      <p>3. In your project: <code>/deskcheck:setup</code>. It installs the release, adds the adapter to a test build of
+        your app, writes a first case and runs it.</p>
+      <p class="small">The Community licence is free, also for commercial work: one named person, 500 test runs a month,
+        for up to twelve months; when it ends, sign up again. It is under the
+        <a href="https://github.com/Deskcheck/claude-plugin/blob/main/LICENSE">licence terms</a> of the current preview.
+        Deskcheck is not available in Russia or Belarus, or to their citizens. An open-source project licence, a beta
+        partnership or a licence for your company: write to <a href="mailto:hello@deskcheck.pro">hello@deskcheck.pro</a>.</p>
     </section>
-    <footer>© 2026 Ihor Bielykh · <a href="/privacy.html">Privacy</a></footer>
+    <h2>Help and contact</h2>
+    <p>Release notes and the plugin: <a href="https://github.com/Deskcheck/claude-plugin">GitHub</a>. Bugs, questions and
+      feedback: the public <a href="https://github.com/Deskcheck/claude-plugin/issues">issue tracker</a>, or
+      <a href="mailto:hello@deskcheck.pro">hello@deskcheck.pro</a> for anything private. A security issue: please do not
+      open a public issue; write to <a href="mailto:security@deskcheck.pro">security@deskcheck.pro</a>.</p>
+    <footer>© 2026 Ihor Bielykh · <a href="https://github.com/Deskcheck/claude-plugin/blob/main/LICENSE">Licence</a> · <a href="/privacy.html">Privacy</a></footer>
   </main>
 </body>
 </html>
